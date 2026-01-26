@@ -1,0 +1,29 @@
+{% extends 'travels/base.html' %}
+{% load static %}
+
+{% block title %}Города — Travel Journal{% endblock %}
+
+{% block content %}
+<h1>Список городов</h1>
+
+{% if cities %}
+    <div class="row">
+    {% for city in cities %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                {% if city.image %}
+                    <img src="{{ city.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5>{{ city.name }}</h5>
+                    <p>Страна: {{ city.country.name }}</p>
+                    <p>{{ city.description|truncatewords:20 }}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>Нет городов.</p>
+{% endif %}
+{% endblock %}
